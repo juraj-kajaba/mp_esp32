@@ -1,0 +1,55 @@
+# .gitignore for MicroPython Project with VS Code
+
+# =======================================================
+# 1. PYTHON AND VIRTUAL ENVIRONMENT
+# =======================================================
+
+# Virtual environment folder (crucial exclusion)
+.venv/
+env/
+
+# Byte-compiled files
+__pycache__/
+*.pyc
+*.pyd
+*.so
+
+# Installer logs
+*.log
+
+# =======================================================
+# 2. VS CODE SPECIFIC FILES (Custom Exceptions)
+# =======================================================
+
+# 1. Ignore the entire VS Code folder by default
+.vscode/
+
+# 2. Add exceptions to include specific files in Git
+# The '!' prefix means "Do NOT ignore this file".
+# This ensures critical shared configuration is committed.
+!.vscode/settings.json
+!.vscode/launch.json
+
+# Build and configuration files for common MicroPython tools (if used)
+.pio/
+.piolibdeps/
+
+# =======================================================
+# 3. MicroPython Specific Files
+# =======================================================
+
+# Files created by some MicroPython tools during deployment/sync
+*.tmp
+
+# Configuration files
+config.json
+
+# Type hints directory
+typings/
+
+# Workbench folder created by some MicroPython tools
+.mpy-workbench/
+
+# Common operating system files
+.DS_Store
+Thumbs.db

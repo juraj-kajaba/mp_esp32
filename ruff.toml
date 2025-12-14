@@ -1,0 +1,39 @@
+# ruff.toml
+
+# ====================================================================
+# 1. MAIN CONFIGURATION
+# ====================================================================
+# Set the minimum Python version Ruff should target
+target-version = "py310"
+
+
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+# ====================================================================
+# 2. LINTING SETTINGS (Resolves Deprecation Warning)
+# ====================================================================
+[lint]
+# Select the rules to enable:
+# F: Pyflakes, E/W: Pycodestyle, I: Isort
+select = ["F", "E", "W", "I"]
+
+# Rules that Ruff ignores for the entire project.
+# These are crucial for MicroPython/embedded development.
+ignore = [
+    "E501", # Ignore: Line too long (crucial for MicroPython)
+    "F841", # Ignore: Local variable assigned but not used
+]
+
+# Settings specific to certain files or glob patterns.
+[lint.per-file-ignores]
+# F401: Ignore Unused import (key for MicroPython modules like 'machine' or 'network')
+"*.py" = ["F401"]
+
+
+# ====================================================================
+# 3. FORMATTING SETTINGS (Resolves 'unknown field line-width' error)
+# ====================================================================
+[format]
+quote-style = "double"
