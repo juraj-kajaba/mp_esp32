@@ -50,6 +50,9 @@ typings/
 # Workbench folder created by some MicroPython tools
 .mpy-workbench/
 
+# Git workflow tracking file
+.git_wf.txt
+
 # Common operating system files
 .DS_Store
 Thumbs.db
